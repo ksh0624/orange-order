@@ -4,159 +4,159 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>우리집 귤 주문</title>
+<title>제주 감귤 주문</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#fff8ed;color:#49301c;font-family:Arial,sans-serif}
-header{background:#f58216;color:white;text-align:center;padding:30px 12px}
-header h1{font-size:27px;margin:0 0 10px}
+body{margin:0;background:#fff8eb;color:#4b2b16;font-family:sans-serif}
+header{background:#f47b16;color:white;text-align:center;padding:28px 15px}
+header h1{font-size:29px;margin:5px}
 main{max-width:520px;margin:auto;padding:16px}
-.card{background:white;border-radius:15px;padding:20px;margin-bottom:15px}
-h2{color:#bd5b16;font-size:19px}
-.product{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid #eee;gap:8px}
-.product:last-child{border:0}
-.product small{display:block;color:#888;margin-top:5px}
-.price{color:#e66b15;font-weight:bold;margin-top:5px}
-input,textarea{width:100%;padding:13px;border:1px solid #ddd;border-radius:8px;font-size:16px;margin-top:7px}
+.card{background:white;border-radius:17px;padding:17px;margin-bottom:14px;border:1px solid #f3d7b4}
+.product{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.product strong{font-size:17px}
+.price{color:#e85d0b;font-weight:bold;margin:8px 0}
+input,textarea{width:100%;padding:13px;border:1px solid #ddd;border-radius:9px;font-size:16px;margin:7px 0}
 .qty{width:75px}
-label{display:block;font-weight:bold;margin-top:15px}
-.total{text-align:center;background:#fff0d9;padding:20px;border-radius:12px;font-size:20px}
-.total strong{display:block;color:#e66b15;font-size:28px;margin:8px}
-button{width:100%;background:#ed7414;color:white;border:0;padding:17px;border-radius:12px;font-size:18px;font-weight:bold;margin-top:15px}
-.note{font-size:13px;color:#777;line-height:1.7}
-.bank{text-align:center;line-height:1.8;background:#fff1d9;padding:15px;border-radius:10px}
+button{border:0;border-radius:10px;background:#ed7014;color:white;padding:15px;font-size:17px;font-weight:bold;width:100%}
+.total{font-size:23px;color:#e85d0b;font-weight:bold;text-align:right}
+.small{font-size:13px;color:#777}
 </style>
 </head>
 <body>
 <header>
-<h1>🍊 정성껏 재배한 우리집 귤</h1>
-<p>엄마 아빠가 직접 키운 달콤한 귤</p>
-<p>택배비 포함 · 전국 택배 주문</p>
+<p>🍊 엄마 아빠가 정성껏 재배한</p>
+<h1>제주 감귤 택배 주문</h1>
+<p>달콤하고 맛있는 귤을 만나보세요!</p>
 </header>
 <main>
-<div class="card">
 <h2>🍊 상품 선택</h2>
-<div class="product">
-<div>① 보통크기 5kg<small class="price">22,000원</small></div>
-<input class="qty" id="q1" type="number" min="0" step="1" value="0">
-</div>
-<div class="product">
-<div>② 5kg 포장 묶음 10kg<small class="price">42,000원</small></div>
-<input class="qty" id="q2" type="number" min="0" step="1" value="0">
-</div>
-<div class="product">
-<div>③ 약간 큰 크기 10kg<small class="price">35,000원</small></div>
-<input class="qty" id="q3" type="number" min="0" step="1" value="0">
-</div>
-<div class="product">
-<div>④ 주스용 대과 10kg<small class="price">30,000원</small></div>
-<input class="qty" id="q4" type="number" min="0" step="1" value="0">
-</div>
-<p class="note">※ 크기만 다를 뿐 맛은 거의 비슷합니다.<br>※ 택배비 포함 가격입니다.</p>
+<div id="products"></div>
+
+<div class="card">
+<h3>📦 주문자 정보</h3>
+<input id="name" placeholder="이름">
+<input id="phone" placeholder="전화번호" type="tel">
+<input id="address" placeholder="배송 주소">
+<textarea id="memo" placeholder="배송 요청사항 (선택)" rows="3"></textarea>
 </div>
 
 <div class="card">
-<h2>📝 주문자 정보</h2>
-<label>이름</label>
-<input id="name" placeholder="주문자 이름" maxlength="50">
-<label>전화번호</label>
-<input id="phone" type="tel" placeholder="010-0000-0000" maxlength="20">
-<label>배송 주소</label>
-<input id="address" placeholder="도로명 주소 및 상세주소" maxlength="300">
-<label>배송 요청사항</label>
-<textarea id="memo" rows="3" placeholder="요청사항 (선택)"></textarea>
-</div>
-
-<div class="total">
-총 주문금액
-<strong id="total">0원</strong>
-택배비 포함
+<h3>💳 입금 안내</h3>
+<p>농협 김홍련</p>
+<strong>953-12-354752</strong>
+<p class="small">주문 확인 후 입금 부탁드립니다.</p>
 </div>
 
 <div class="card">
-<h2>💳 입금 계좌</h2>
-<div class="bank">
-<strong>농협 김홍련</strong><br>
-<strong style="font-size:23px">953-12-354752</strong>
+<div>총 주문금액</div>
+<div class="total" id="total">0원</div>
+<p class="small">택배비 포함 금액입니다.</p>
+<button id="submit" onclick="order()">주문하기</button>
 </div>
-</div>
-
-<button id="submit">주문하기 🍊</button>
-<p class="note" style="text-align:center">주문 후 입금 확인 및 배송 안내를 드립니다.</p>
 </main>
 
 <script>
-const SUPABASE_URL = "SUPABASE_URL을_입력하세요";
-const SUPABASE_KEY = "SUPABASE_ANON_KEY를_입력하세요";
+const SUPABASE_URL = "여기에_PROJECT_URL";
+const SUPABASE_KEY = "여기에_PUBLISHABLE_KEY";
 
-const prices = [22000,42000,35000,30000];
-const $ = id => document.getElementById(id);
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 
-function calculate(){
-  const qty = [1,2,3,4].map(i=>{
-    const v = Number($("q"+i).value);
-    return Number.isInteger(v) && v >= 0 ? v : 0;
-  });
-  const total = qty.reduce((s,q,i)=>s+q*prices[i],0);
-  $("total").textContent = total.toLocaleString("ko-KR")+"원";
-  return {qty,total};
+const items = [
+ {name:"보통크기 5kg",price:22000,desc:"선물용 좋아요"},
+ {name:"5kg 포장 묶음 10kg",price:42000,desc:""},
+ {name:"약간 큰 크기 10kg",price:35000,desc:""},
+ {name:"주스용 대과 10kg",price:30000,desc:""}
+];
+
+const quantities = [0,0,0,0];
+
+function render(){
+ document.getElementById("products").innerHTML =
+ items.map((p,i)=>`
+ <div class="card">
+  <div class="product">
+   <div>
+    <strong>${i+1}. ${p.name}</strong>
+    <div class="price">${p.price.toLocaleString()}원</div>
+    <div class="small">${p.desc}</div>
+   </div>
+   <input class="qty" type="number" min="0"
+   value="${quantities[i]}"
+   onchange="setQty(${i},this.value)">
+  </div>
+ </div>`).join("");
+ calculate();
 }
 
-[1,2,3,4].forEach(i=>{
-  $("q"+i).addEventListener("input",calculate);
-});
+function setQty(i,v){
+ quantities[i] = Math.max(0,Math.floor(Number(v)||0));
+ calculate();
+}
 
-$("submit").addEventListener("click",async()=>{
-  const {qty,total}=calculate();
-  const name=$("name").value.trim();
-  const phone=$("phone").value.trim();
-  const address=$("address").value.trim();
-  const memo=$("memo").value.trim();
+function calculate(){
+ const total = items.reduce(
+ (sum,p,i)=>sum+p.price*quantities[i],0
+ );
+ document.getElementById("total").textContent =
+ total.toLocaleString()+"원";
+ return total;
+}
 
-  if(total===0)return alert("상품을 선택해 주세요.");
-  if(!name||!phone||!address)return alert("이름, 전화번호, 주소를 입력해 주세요.");
+async function order(){
+ const name=document.getElementById("name").value.trim();
+ const phone=document.getElementById("phone").value.trim();
+ const address=document.getElementById("address").value.trim();
+ const memo=document.getElementById("memo").value.trim();
+ const total=calculate();
 
-  if(SUPABASE_URL.startsWith("SUPABASE_")||SUPABASE_KEY.startsWith("SUPABASE_")){
-    return alert("Supabase 연결 설정이 필요합니다.");
-  }
+ if(!name||!phone||!address){
+  alert("이름, 전화번호, 주소를 입력해주세요.");
+  return;
+ }
+ if(total<=0){
+  alert("상품 수량을 선택해주세요.");
+  return;
+ }
 
-  const btn=$("submit");
-  btn.disabled=true;
-  btn.textContent="주문 저장 중...";
+ const btn=document.getElementById("submit");
+ btn.disabled=true;
+ btn.textContent="주문 저장 중...";
 
-  try{
-    const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-    const orderNumber="O"+Date.now();
+ const orderNumber="OR"+Date.now();
 
-    const {error}=await db.from("orders").insert({
-      order_number:orderNumber,
-      customer_name:name,
-      phone:phone,
-      address:address,
-      memo:memo,
-      product_1_qty:qty[0],
-      product_2_qty:qty[1],
-      product_3_qty:qty[2],
-      product_4_qty:qty[3],
-      total_amount:total
-    });
+ const {error}=await db.from("orders").insert({
+  order_number:orderNumber,
+  customer_name:name,
+  phone:phone,
+  address:address,
+  memo:memo,
+  product_1_qty:quantities[0],
+  product_2_qty:quantities[1],
+  product_3_qty:quantities[2],
+  product_4_qty:quantities[3],
+  total_amount:total,
+  payment_status:"입금대기",
+  delivery_status:"배송준비"
+ });
 
-    if(error)throw error;
+ btn.disabled=false;
+ btn.textContent="주문하기";
 
-    alert("주문이 완료되었습니다!\n주문번호: "+orderNumber+"\n입금 계좌: 농협 김홍련\n953-12-354752");
-    [1,2,3,4].forEach(i=>$("q"+i).value=0);
-    ["name","phone","address","memo"].forEach(id=>$(id).value="");
-    calculate();
+ if(error){
+  console.error(error);
+  alert("주문 저장 실패! 다시 시도해주세요.");
+  return;
+ }
 
-  }catch(e){
-    alert("주문 저장에 실패했습니다.\n"+e.message);
-  }finally{
-    btn.disabled=false;
-    btn.textContent="주문하기 🍊";
-  }
-});
-calculate();
+ alert("주문이 완료되었습니다!\n주문번호: "+orderNumber);
+ location.reload();
+}
+
+render();
 </script>
 </body>
 </html>
